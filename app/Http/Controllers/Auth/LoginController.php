@@ -1,0 +1,41 @@
+<?php
+
+namespace App\Http\Controllers\Auth;
+
+use App\Http\Controllers\Controller;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
+
+
+class LoginController extends Controller
+{
+    //
+    public function index()
+    {
+        return view('auth.login');
+    }
+
+    public function handleLogin(Request $request)
+    {
+      $credentials =$request->validate([
+        'email' => 'required|email',
+        'password' => 'required'
+      ],[
+        'email.required' => 'Email harus di isi',
+        'email.email' =>'Email tidak valid',
+        'password.required' => 'password harus di isi'
+      ]);
+
+      if(Auth::attempt($credentials)){
+        // dd('Berhasil login');
+             $request->session()->regenerate(); // bikin sesi baru
+            return redirect()->intended('/dashboard'); // ubah sesuai route dashboard kamu
+        }
+
+        return back()->withErrors([
+            'email' => 'Kredential yang anda masukkan tidak sesuai dengan data kami.',
+        ])->onlyInput('email');
+      }
+        
+    }
+
