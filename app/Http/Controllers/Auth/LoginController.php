@@ -37,5 +37,14 @@ class LoginController extends Controller
         ])->onlyInput('email');
       }
         
+        public function logout(request $request){
+
+            Auth::logout();
+            $request->session()->invalidate();
+            $request->session()->regenerateToken();
+            return redirect('/');
+
+        }
+
     }
 

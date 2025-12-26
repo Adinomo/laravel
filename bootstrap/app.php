@@ -12,6 +12,10 @@ return Application::configure(basePath: dirname(__DIR__))
     )
     ->withMiddleware(function (Middleware $middleware): void {
         //
+        $middleware->alias([
+            'guest' => \App\Http\middleware\Guest::class,
+            'auth' => \App\Http\middleware\Auth::class,
+        ]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         //
